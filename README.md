@@ -1,5 +1,7 @@
 # RamenThesis v1.0
 
+> 欢迎大家提建议，一起维护该模板！
+
 A non-official LaTeX template for Donghua University ("拉面大学") Undergraduate Thesis（东华大学本科毕业论文（设计）非官方 LaTeX 模板，文档类 `dhuthesis.cls`）。
 
 依据《毕业论文（设计）通用模板（2025版）》（校方 Word 模板 XML 实测参数）编写，力求在版面结构、字体字号、章节样式与参考文献格式上与官方规范保持一致。
