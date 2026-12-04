@@ -1,0 +1,280 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+%% ===========================================================================
+%% 东华大学本科毕业论文（设计）LaTeX 模板 —— 综合功能展示 Demo
+%%
+%% 编译：xelatex -> bibtex -> xelatex -> xelatex（或 latexmk -xelatex demo.tex）
+%% ===========================================================================
+\documentclass{dhuthesis}
+
+\usepackage{xcolor,listings}
+
+%% 代码抄录样式（自动使用 dhuthesis.cls 配置的等宽字体）
+\definecolor{dhucodebg}{RGB}{248,249,250}
+\definecolor{dhucodeframe}{RGB}{218,222,228}
+\definecolor{dhucodekw}{RGB}{0,82,164}
+\definecolor{dhucodecm}{RGB}{34,134,58}
+\definecolor{dhucodestr}{RGB}{163,21,21}
+
+\lstdefinestyle{dhucode}{
+  backgroundcolor=\color{dhucodebg},
+  frame=single,
+  rulecolor=\color{dhucodeframe},
+  frameround=tttt,
+  basicstyle=\small\ttfamily,
+  keywordstyle=\color{dhucodekw}\bfseries,
+  commentstyle=\color{dhucodecm},
+  stringstyle=\color{dhucodestr},
+  numbers=left,
+  numberstyle=\scriptsize\color{gray},
+  numbersep=8pt,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  breaklines=true,
+  tabsize=4,
+  xleftmargin=1.8em,
+  framexleftmargin=1.4em,
+}
+\lstset{style=dhucode}
+\renewcommand{\lstlistingname}{代码}
+
+%% 常用数学符号辅助宏（直立微分算子）
+\newcommand{\dd}{\mathrm{d}}
+
+%% ---------- 论文信息（统一占位示例：张三 / 李四 / 2778年6月9日） ----------
+\dhuset{
+  titlecn      = {东华大学本科毕业论文（设计）\LaTeX{} 模板综合示例},
+  titleen      = {Comprehensive Showcase of the Donghua University Undergraduate Thesis \LaTeX{} Template},
+  school       = {信息与智能科学学院},
+  major        = {计算机科学与技术},
+  name         = {张三},
+  sid          = {27780609},
+  advisor      = {李四\ 教授},
+  submitdate   = {2778年6月9日},
+  logo         = {static/dhulogo-red.png},
+  studentsign  = {static/sign-student.png},
+  advisorsign  = {static/sign-advisor.png},
+  confidential = {true},
+  secretyear   = {1069},
+  signyear     = {2778},
+  signmonth    = {6},
+  signday      = {9},
+}
+
+\begin{document}
+
+%% 前置无页码部分关闭 PDF 页码锚点，避免与正文第 1 页锚点冲突
+\hypersetup{pageanchor=false}
+\makecover
+\makestatement
+\makeauthorization
+\hypersetup{pageanchor=true}
+
+%% ==================== 前置部分：摘要与目录（大写罗马页码，从 Ⅰ 起） ====================
+\frontmatter
+
+\begin{abstractcn}
+本示例文档全面展示了东华大学本科毕业论文（设计）\LaTeX{} 模板（\texttt{dhuthesis}）的各项排版功能与格式规范。模板严格依据《毕业论文（设计）通用模板（2025版）》的版面参数设计，采用 Xe\LaTeX{} 引擎编译，实现了封面信息表、学术诚信声明、版权使用授权书（含保密勾选与手写签名嵌入）、中英文摘要及关键词、自动目录、多级章节标题、三线表与跨页表格、子图排版、按章编号的数学公式与中文定理环境、代码抄录、GB/T 7714-2015 参考文献自动引注，以及附录、致谢和外文原文及译文等完整结构。通过统一的参数接口 \texttt{\textbackslash dhuset}，作者仅需关注论文正文内容即可生成符合学校规范的高质量学术文档。
+\cnkeywords{东华大学，毕业论文，\LaTeX{} 模板，版式规范，排版示例}
+\end{abstractcn}
+
+\begin{abstracten}
+This showcase document demonstrates the full capabilities and formatting specifications of the Donghua University undergraduate thesis \LaTeX{} template (\texttt{dhuthesis}). Built upon the official 2025 university guidelines and compiled with Xe\LaTeX{}, the template provides an integrated layout covering the cover page, academic integrity statement, copyright authorization (supporting confidentiality options, handwritten signatures, and signing dates), bilingual abstracts with keywords, table of contents, multi-level headings, three-line and multi-row tables, subfigures, chapter-numbered equations and Chinese theorem environments, syntax-highlighted code listings, GB/T 7714-2015 bibliography citations, appendices, acknowledgements, and foreign-language literature translations. With the unified \texttt{\textbackslash dhuset} configuration interface, students can focus on academic writing while ensuring consistent typographic quality.
+\enkeywords{Donghua University, undergraduate thesis, \LaTeX{} template, typesetting, showcase}
+\end{abstracten}
+
+\tableofcontents
+
+%% ==================== 正文（阿拉伯页码，从 1 起） ====================
+\mainmatter
+
+\chapter{绪论与模板配置}
+
+\section{模板简介}
+本模板文档类为 \texttt{dhuthesis.cls}，基于 \texttt{ctexbook} 构建，默认使用 A4 纸张、上下页边距 $2.54\text{ cm}$、左右页边距 $3.17\text{ cm}$、正文小四号宋体与 Times New Roman、1.5 倍行距及首行缩进 2 字符。文档建议使用 Xe\LaTeX{} 编译，推荐通过 \texttt{latexmk -xelatex} 一键完成交叉引用与参考文献解析。
+
+\section{元信息配置接口}
+导言区通过 \texttt{\textbackslash dhuset\{...\}} 统一设置封面、页眉与声明页信息。表~\ref{tab:dhuset-keys} 列出了常用配置键及其示例取值。
+
+\begin{table}[htbp]
+  \centering
+  \caption{\texttt{\textbackslash dhuset} 常用配置键说明}
+  \label{tab:dhuset-keys}
+  \begin{tabularx}{0.96\textwidth}{>{\raggedright\arraybackslash}p{0.31\textwidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.26\textwidth}}
+    \toprule
+    配置键 & 含义说明 & 示例取值 \\
+    \midrule
+    \texttt{titlecn} / \texttt{titleen} & 论文中英文题目（同步用于页眉与摘要） & 东华大学本科毕业论文…… \\
+    \texttt{school} / \texttt{major} & 学院与专业名称 & 信息与智能科学学院 \\
+    \texttt{name} / \texttt{sid} & 学生姓名与学号 & 张三 / 27780609 \\
+    \texttt{advisor} / \texttt{submitdate} & 指导教师与提交日期 & 李四 教授 / 2778年6月9日 \\
+    \texttt{studentsign} / \texttt{advisorsign} & 学生与导师手写签名图片路径 & \texttt{static/sign-student.png} \\
+    \texttt{confidential} / \texttt{secretyear} & 授权书保密勾选及解密年限 & \texttt{true} / \texttt{1069} \\
+    \texttt{signyear} / \texttt{signmonth} / \texttt{signday} & 声明与授权书签名日期 & \texttt{2778} / \texttt{6} / \texttt{9} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{多级标题与列表}
+\subsection{三级标题示例}
+三级标题空两格书写序数，空一格写标题，使用黑体四号字。
+\subsubsection{四级标题示例}
+四级标题格式同三级标题，不编入目录（默认 \texttt{tocdepth=3}）。模板已通过 \texttt{enumitem} 宏包收紧列表垂直间距，1.5 倍行距下列表依然紧凑：
+\begin{enumerate}
+  \item 封面与声明页不显示页眉页脚，也不计入摘要页码；
+  \item 前置部分（中英文摘要、目录）采用大写罗马数字页码；
+  \item 正文、参考文献、附录与致谢采用阿拉伯数字连续编页；
+  \item 外文原文及译文保留页眉但不显示页码，且不编入目录。
+\end{enumerate}
+
+\chapter{数学公式与定理环境}
+
+\section{常用数学公式排版}
+行内公式如勾股定理 $a^2 + b^2 = c^2$ 可直接嵌入正文；不带编号的行间公式可使用 \texttt{\textbackslash[ ... \textbackslash]}：
+\[
+  \int_{0}^{1} x^2 \, \dd x = \frac{1}{3}, \qquad \lim_{x \to 0} \frac{\sin x}{x} = 1.
+\]
+需要交叉引用的公式使用 \texttt{equation} 环境，如质能方程~\eqref{eq:einstein} 所示：
+\begin{equation}
+  \label{eq:einstein}
+  E = mc^2.
+\end{equation}
+多行公式对齐与分段函数可借助 \texttt{align} 与 \texttt{cases} 环境完成，例如方程组~\eqref{eq:cases}：
+\begin{equation}
+  \label{eq:cases}
+  f(x) =
+  \begin{cases}
+    x^2 + 1, & x \ge 0, \\
+    \mathrm{e}^{x} - 1, & x < 0.
+  \end{cases}
+\end{equation}
+矩阵与行列式示例：
+\begin{equation}
+  A =
+  \begin{bmatrix}
+    1 & 2 & 3 \\
+    4 & 5 & 6 \\
+    7 & 8 & 9
+  \end{bmatrix}, \qquad
+  \det(B) =
+  \begin{vmatrix}
+    a & b \\
+    c & d
+  \end{vmatrix} = ad - bc.
+\end{equation}
+
+\section{中文定理与证明环境}
+模板预置了 \texttt{definition}、\texttt{theorem}、\texttt{lemma}、\texttt{proposition}、\texttt{corollary}、\texttt{example}、\texttt{remark} 与 \texttt{proof} 环境，均按章自动编号。
+
+\begin{definition}[压缩映射]
+  \label{def:contraction}
+  设 $(X, d)$ 为度量空间，若存在常数 $k \in [0, 1)$，使得对任意 $x, y \in X$ 均有 $d(T(x), T(y)) \le k \cdot d(x, y)$，则称映射 $T: X \to X$ 为压缩映射。
+\end{definition}
+
+\begin{theorem}[Banach 不动点定理]
+  \label{thm:banach}
+  设 $(X, d)$ 为非空完备度量空间，若 $T: X \to X$ 为定义~\ref{def:contraction} 所述的压缩映射，则 $T$ 在 $X$ 中存在唯一不动点 $x^* \in X$。
+\end{theorem}
+
+\begin{proof}
+  任取初值 $x_0 \in X$，构造迭代序列 $x_{n+1} = T(x_n)$。由压缩性质可得 $d(x_{n+1}, x_n) \le k^n d(x_1, x_0)$。因 $0 \le k < 1$，级数 $\sum k^n$ 收敛，故 $\{x_n\}$ 为 Cauchy 列。由 $X$ 的完备性，存在极限 $x^* = \lim_{n \to \infty} x_n$，且由 $T$ 的连续性即得 $T(x^*) = x^*$。
+\end{proof}
+
+\chapter{图表与校徽资源展示}
+
+\section{学校与学院标识插图}
+模板在 \texttt{static/} 与 \texttt{static/logo/} 目录下内置了东华大学标准校徽及部分学院标识资源，已自动加入 \texttt{\textbackslash graphicspath}，可直接按文件名引用。图~\ref{fig:dhu-college} 展示了单图居中排版效果，图~\ref{fig:dhu-subfigs} 展示了使用 \texttt{subfig} 宏包实现的 $2 \times 2$ 子图排版（可引用子图~\ref{fig:logo-a}）。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.45\textwidth]{信息与智能科学学院.png}
+  \caption{信息与智能科学学院标识示例}
+  \label{fig:dhu-college}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \subfloat[标准校徽]{\includegraphics[height=2.2cm]{纯校徽.png}\label{fig:logo-a}}\hspace{2.5em}
+  \subfloat[透明底红字校徽]{\includegraphics[height=2.2cm]{透明底学校LOGO红色.png}\label{fig:logo-b}}\\
+  \vspace{6pt}
+  \subfloat[信息学院徽]{\includegraphics[height=2.2cm]{信息与智能科学学院纯Logo.png}\label{fig:logo-c}}\hspace{2.5em}
+  \subfloat[经管学院徽]{\includegraphics[height=2.2cm]{经管学院Logo（纯院徽）.png}\label{fig:logo-d}}
+  \caption{东华大学校徽与学院标识子图排版示例}
+  \label{fig:dhu-subfigs}
+\end{figure}
+
+\section{复杂三线表排版}
+表~\ref{tab:multirow} 演示了结合\texttt{booktabs}与\texttt{multirow}宏包的合并单元格三线表，表题位于表格上方，编号格式为“表章号-序号”。
+
+\begin{table}[htbp]
+  \centering
+  \caption{不同算法在测试集上的性能对比}
+  \label{tab:multirow}
+  \begin{tabular}{cccc}
+    \toprule
+    模型类别 & 方法名称 & 准确率（\%） & 推理耗时（ms） \\
+    \midrule
+    \multirow{2}{*}{基线模型} & ResNet-50 & 89.4 & 12.3 \\
+                              & ViT-Base  & 91.2 & 18.7 \\
+    \midrule
+    \multirow{2}{*}{改进方案} & 本文方法（轻量化） & 92.8 & 8.6 \\
+                              & 本文方法（全量版） & 94.1 & 11.4 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\chapter{代码抄录与参考文献标注}
+
+\section{代码抄录示例}
+模板支持通过 \texttt{listings} 宏包嵌入源码，并自动按章编号（如代码~\ref{code:demo-py}）。若系统已安装 \texttt{CodeNewRoman Nerd Font Mono}，代码将优先使用该字体；否则自动回退至 \texttt{Courier New}。
+
+\begin{lstlisting}[language=Python,caption={Banach 不动点迭代数值验证示例},label=code:demo-py]
+def fixed_point_iteration(g, x0: float, tol: float = 1e-8, max_iter: int = 100):
+    """Solve x = g(x) via contraction mapping iteration."""
+    x = x0
+    for step in range(1, max_iter + 1):
+        x_next = g(x)
+        if abs(x_next - x) < tol:
+            return x_next, step
+        x = x_next
+    raise RuntimeError("Iteration did not converge within max_iter.")
+\end{lstlisting}
+
+\section{参考文献标注}
+模板内置 \texttt{gbt7714} 宏包，正文中直接使用 \texttt{\textbackslash cite} 即可生成符合 GB/T 7714-2015 规范的上标引注：单篇引用如专著文献\cite{lv1995}，同一处引用多篇文献时写作\cite{yu2012,zhang1998}，末尾参考文献列表将自动按正文中引用的先后顺序排序并生成对应条目。
+
+%% ==================== 参考文献（GB/T 7714-2015） ====================
+\bibliographystyle{gbt7714-numeric}
+\bibliography{ref}
+
+%% ==================== 附录 ====================
+\chapterunnum{附录}
+\subsection*{附录 A：内置标识资源清单}
+本模板在 \texttt{static/} 与 \texttt{static/logo/} 目录下提供了东华大学及部分学院常用标识，供封面、页眉与示例插图直接调用：
+\begin{itemize}
+  \item \texttt{static/dhulogo-red.png}：默认红字校徽横幅（用于封面与页眉）；
+  \item \texttt{static/logo/纯校徽.png}、\texttt{透明底学校LOGO红色.png}、\texttt{透明底学校LOGO白色.png}；
+  \item \texttt{static/logo/信息与智能科学学院.png}、\texttt{信息与智能科学学院纯Logo.png}；
+  \item \texttt{static/logo/经管学院白色底Logo.png}、\texttt{经管学院红色底Logo.png} 等。
+\end{itemize}
+
+%% ==================== 致谢 ====================
+\chapterunnum{致谢}
+感谢 MathICU 开源的 \texttt{lixinthesis} 模板（\url{https://mathicu.github.io/lixinthesis/}）提供的优秀排版范式与工程参考，感谢 3000ye 开源的 \texttt{dhuBachelor} 东华大学学士毕业论文 \LaTeX{} 模板（\url{https://github.com/3000ye/dhuBachelor}）提供的有益借鉴，感谢 2023 级狐狸同学整理的规范文档与示例资源（\texttt{.md}、\texttt{.docx}），同时也感谢开源社区对中文 \LaTeX{} 排版的持续贡献。本综合示例文档用于展示 \texttt{dhuthesis} 模板的完整排版能力，祝各位同学毕业顺利！
+
+\begin{flushright}
+  张三\\
+  2778年6月9日
+\end{flushright}
+
+%% ==================== 外文原文及译文（无页码、不进目录） ====================
+\begin{foreignoriginal}
+\subsection*{Original Text}
+Good typography is invisible: it allows readers to focus on ideas rather than layout mechanics. By separating semantic structure from visual presentation, \LaTeX{} enables authors to maintain consistent numbering, cross-references, and bibliographic formatting across complex academic manuscripts.
+
+\subsection*{中文译文}
+优秀的排版应当润物无声，使读者能够专注于学术思想本身而非版面细节。通过将文档的逻辑结构与视觉呈现相分离，\LaTeX{} 能够帮助作者在复杂的学术论文中始终保持编号、交叉引用与参考文献格式的严谨一致。
+\end{foreignoriginal}
+
+\end{document}

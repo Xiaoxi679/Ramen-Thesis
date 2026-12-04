@@ -1,0 +1,113 @@
+%% ===========================================================================
+%% 东华大学本科毕业论文（设计）LaTeX 模板 —— 依据《毕业论文（设计）通用模板（2025版）》
+%%
+%% 编译：XeLaTeX（推荐 latexmk -xelatex），参考文献需运行 BibTeX。
+%% 使用说明见 README.md。
+%% ===========================================================================
+\documentclass{dhuthesis}
+
+%% ---------- 论文信息（封面与页眉） ----------
+\dhuset{
+  titlecn    = {论文中文题目},
+  titleen    = {English Title of the Thesis},
+  school     = {信息与智能科学学院},
+  major      = {计算机科学与技术},
+  name       = {张三},
+  sid        = {27780609},
+  advisor    = {李四\ 教授},
+  submitdate = {2778年6月9日},
+}
+
+\begin{document}
+
+%% ==================== 封面 ====================
+\makecover
+
+%% ==================== 学术诚信声明 / 版权使用授权书 ====================
+\makestatement
+\makeauthorization
+
+%% ==================== 前置部分：摘要与目录（大写罗马页码，从 Ⅰ 起） ====================
+\frontmatter
+
+\begin{abstractcn}
+摘要正文：小四号宋体，首行缩进二个字，1.5 倍行距，300—500 字。应包含研究目的、方法、主要结果与结论，可独立成篇，不使用图表、公式和参考文献序号。
+\cnkeywords{关键词一，关键词二，关键词三，关键词四}
+\end{abstractcn}
+
+\begin{abstracten}
+Write the abstract in Times New Roman, 12 pt, with the first line indented by two
+characters and 1.5 line spacing. It should correspond to the Chinese abstract and
+contain about 250--400 words.
+\enkeywords{keyword one, keyword two, keyword three, keyword four}
+\end{abstracten}
+
+\tableofcontents
+
+%% ==================== 正文（阿拉伯页码，从 1 起） ====================
+\mainmatter
+
+\chapter{绪论}
+\section{引言}
+正文中中文为小四号宋体，西文为小四号 Times New Roman，首行缩进二个字，1.5 倍行距。本段为示例文字，可直接覆盖。请用样式控制格式，不要用空格或空行手工排版。
+
+\section{二级标题}
+二级标题序顶格书写，空一格写标题，黑体四号，1.5 倍行距。
+
+\subsection{三级标题}
+三级标题空两格书写序数，空一格写标题，黑体四号。
+
+\subsubsection{四级标题}
+四级标题格式同三级标题。
+
+\chapter{图表、公式与引注示例}
+
+\section{表格}
+\begin{table}[htbp]
+  \centering
+  \caption{表格示例}
+  \begin{tabular}{>{\centering\arraybackslash}p{0.28\textwidth}>{\centering\arraybackslash}p{0.28\textwidth}>{\centering\arraybackslash}p{0.28\textwidth}}
+    \toprule
+    组分 & 参数一 & 参数二 \\
+    \midrule
+    A1 & 100 & 200 \\
+    \midrule
+    A2 & 150 & 250 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{图}
+\begin{figure}[htbp]
+  \centering
+  %% 在此替换为实际图片：\includegraphics[width=0.8\textwidth]{example.png}
+  （在此插入图片，图片单独成段、居中）
+  \caption{插图示例}
+\end{figure}
+
+\section{公式}
+\begin{equation}
+  E = mc^2
+\end{equation}
+
+\section{参考文献标注}
+引用文献用中括号上标注\cite{lv1995}，同一处多篇写作\cite{yu2012,zhang1998}。
+
+%% ==================== 参考文献（GB/T 7714-2015） ====================
+\bibliographystyle{gbt7714-numeric}
+\bibliography{ref}
+
+%% ==================== 附录 ====================
+\chapterunnum{附录}
+附录内容：中文小四号宋体，西文小四号 Times New Roman，首行缩进二个字，1.5 倍行距。
+
+%% ==================== 致谢 ====================
+\chapterunnum{致谢}
+致谢格式同正文。
+
+%% ==================== 外文原文及译文（无页码、不进目录） ====================
+\begin{foreignoriginal}
+（原文1万印刷符号以上；该部分内容无需编入论文目录。）
+\end{foreignoriginal}
+
+\end{document}

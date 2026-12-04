@@ -1,0 +1,20 @@
+# LaTeX 编译产物
+*.aux
+*.log
+*.bbl
+*.blg
+*.toc
+*.lof
+*.lot
+*.listing
+*.lol
+*.out
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+
+# 本地参考资料与渲染对比目录（不入库）
+refer/
+.render/
+
+.DS_Store
